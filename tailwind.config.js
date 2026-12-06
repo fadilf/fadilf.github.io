@@ -9,23 +9,22 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        apple: {
-          black: '#e8f4f8',
-          darkgray: '#c8ddd0',
-          gray: '#4a7a5a',
-          lightgray: '#4a7a5a',
-          text: '#1a3a2a',
-          blue: '#2e9e4f',
-          bluehover: '#3ab85e',
-          card: 'rgba(255, 255, 255, 0.45)',
-          cardborder: 'rgba(255, 255, 255, 0.6)',
-          surface: 'rgba(255, 255, 255, 0.3)',
+        // Noir theme: near-black ground, warm-white type, warm greys.
+        noir: {
+          bg: '#0b0a09',      // page background
+          panel: '#171513',   // image wells, code blocks
+          raised: '#1d1b18',  // inline code, hover fills
+          line: '#2e2b27',    // hairlines and borders
+          strong: '#5a554d',  // stronger borders, button outlines
+          text: '#f1ebe0',    // headings and primary text (warm white)
+          body: '#d9d2c5',    // long-form body copy
+          muted: '#bdb5a8',   // secondary text
+          subtle: '#a8a196',  // dates, captions, metadata
+          faint: '#8f887d',   // inactive controls, placeholders
         },
       },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic':
-          'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+      fontFamily: {
+        sans: ['"Atkinson Hyperlegible Next Variable"', 'Arial', 'sans-serif'],
       },
     },
   },

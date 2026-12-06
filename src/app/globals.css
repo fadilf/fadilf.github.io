@@ -9,28 +9,69 @@
 html {
   overflow-x: hidden;
   scroll-behavior: smooth;
+  background: #0b0a09;
+  color-scheme: dark;
 }
 
-/* Frutiger Aero selection */
 ::selection {
-  background: rgba(46, 158, 79, 0.25);
-  color: #1a3a2a;
+  background: rgba(241, 235, 224, 0.25);
+  color: #ffffff;
 }
 
-/* Frutiger Aero scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #d4ecd0;
+  background: #0b0a09;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(46, 158, 79, 0.3);
+  background: #2e2b27;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(46, 158, 79, 0.5);
+  background: #5a554d;
+}
+
+/* Static film grain over the whole page. The noise is an SVG turbulence
+   texture, rendered once and tiled, so it costs nothing while scrolling. */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch' seed='7'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* Aged lit-sign text: soft warm glow, uneven grime, slight warp.
+   The filter itself is defined once in layout.tsx (#smudge). */
+.smudge {
+  filter: url(#smudge);
+}
+
+/* Fill line under the active category while the categories auto-cycle. */
+@keyframes cycle-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.cycle-bar {
+  display: block;
+  height: 1px;
+  background: #f1ebe0;
+  transform-origin: left;
+  animation: cycle-fill linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cycle-bar {
+    animation: none;
+  }
 }
