@@ -58,7 +58,7 @@ export const categories: PortfolioCategory[] = [
 		projects: [
 			{ title: 'GPreview', doneFor: 'Personal', timePeriod: [2025, 2026], blurb: 'A LabVIEW-to-HTML preview pipeline and VS Code extension.', link: 'https://github.com/fadilf/gpreview-vscode', image: '/thumbnails/gpreview-demo.webp' },
 			{ title: 'Web-Based News Storytelling', doneFor: 'Rice Thresher', timePeriod: [2022, 2023], blurb: 'Interactive web stories for the Rice Thresher.', link: 'https://projects.ricethresher.org/projects/baseball', image: '/thumbnails/thresher.png' },
-			{ title: 'DelegatePal', doneFor: 'Personal', timePeriod: [2016, 2018], blurb: 'MUN research tools, now serverless on the Google Drive API.', link: 'https://delegatepal.com/', image: '/thumbnails/dp.png' },
+			{ title: 'DelegatePal', doneFor: 'Personal', timePeriod: [2016, 2018], blurb: 'MUN research tools, now serverless on the Google Drive API.', link: '/project/delegatepal', image: '/thumbnails/dp.png' },
 			{ title: 'Jira Work-Logging App', doneFor: 'Target RWE', timePeriod: [2022], blurb: 'Rebuilt hour logging on the Jira Forge API.', link: 'https://github.com/fadilf/jira-work-logger', image: '/thumbnails/jira.png' },
 			{ title: 'Love Poet Anachronism', doneFor: 'ENGL 254', timePeriod: [2023], blurb: 'A mock dating app for famous love poets.', link: 'https://github.com/fadilf/dating-app-anachronism', image: '/thumbnails/anachronism.png' },
 			{ title: 'Online Puzzlehunt', doneFor: 'Rice Escape', timePeriod: [2021], blurb: 'Hosted and restyled a Django puzzlehunt when COVID closed the escape rooms.', link: '', image: '/thumbnails/puzzlehunt.jpg' },
