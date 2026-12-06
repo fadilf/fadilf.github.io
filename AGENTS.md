@@ -12,7 +12,7 @@ No test framework is configured. Use `npm run build` to check that changes compi
 
 ## Deployment
 
-Pushing to `master` triggers `.github/workflows/deploy.yml`, which builds the site and publishes `out/` to GitHub Pages (custom domain set in `public/CNAME`). Anything committed to `master` goes live.
+Pushing to `master` triggers `.github/workflows/deploy.yml`, which builds the site in one job and publishes `out/` to GitHub Pages in a second job (custom domain set in `public/CNAME`). Keep upload and deploy in separate jobs: running them in the same job can fail with "No artifacts named github-pages were found". The workflow can also be started by hand from the Actions tab. Anything committed to `master` goes live.
 
 ## Architecture
 
