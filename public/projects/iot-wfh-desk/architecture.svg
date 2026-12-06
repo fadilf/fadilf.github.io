@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" width="960" height="600" aria-label="Block diagram of desk hardware, AWS backend and user devices">
+<style>
+svg{--ink:#f1ebe0;--muted:#bdb5a8;--cobalt:#93a9ff;--orange:#f0a35e;--green:#82d1a0;--zd:#151922;--zc:#211a12;--zu:#131d17;--box:#1d1b18;--edge:#3d3933;--line:#a8a196}
+.zd{fill:var(--zd)}.zc{fill:var(--zc)}.zu{fill:var(--zu)}
+.bx{fill:var(--box);stroke:var(--edge);stroke-width:1.2}
+.t{fill:var(--ink);font:600 14px "Atkinson Hyperlegible Next Variable","Atkinson Hyperlegible Next",Arial,sans-serif}.s{fill:var(--muted);font:13px "Atkinson Hyperlegible Next Variable","Atkinson Hyperlegible Next",Arial,sans-serif}
+.zl{font:700 16px "Atkinson Hyperlegible Next Variable","Atkinson Hyperlegible Next",Arial,sans-serif}.cb{fill:var(--cobalt)}.co{fill:var(--orange)}.cg{fill:var(--green)}
+.ln{stroke:var(--line);stroke-width:1.6;fill:none}.ah{fill:var(--line)}
+.ll{fill:var(--ink);font:600 13px "Atkinson Hyperlegible Next Variable","Atkinson Hyperlegible Next",Arial,sans-serif;paint-order:stroke;stroke:var(--zd);stroke-width:4px}
+</style><title>IoT WFH Desk system architecture</title><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="zd" x="16" y="16" width="560" height="568" rx="14"/>
+<text class="zl cb" x="36" y="46">In the desk</text>
+<rect class="bx" x="40" y="66" width="250" height="108" rx="8"/>
+<text class="t" x="56" y="94">Raspberry Pi 4</text><text class="s" x="56" y="116">Sixfab 4G HAT · Quectel EC25-E</text><text class="s" x="56" y="136">LTE uplink and Wi-Fi hotspot</text><text class="s" x="56" y="156">Desk state, cloud sync</text>
+<rect class="bx" x="40" y="290" width="250" height="80" rx="8"/>
+<text class="t" x="56" y="318">Arduino Uno</text><text class="s" x="56" y="342">Motor, lighting, sensors</text>
+<path class="ln" d="M165 176V288" marker-start="url(#a1)" marker-end="url(#a1)"/>
+<text class="t" x="180" y="224">Serial</text><text class="s" x="180" y="244">commands ↓ readings ↑</text>
+<path class="ln" d="M165 370V396H90V418M165 396H200V418M200 396H310V418" marker-end="url(#a1)"/>
+<rect class="bx" x="40" y="420" width="100" height="64" rx="8"/><text class="t" x="52" y="446">Sit/stand</text><text class="s" x="52" y="466">via relays</text>
+<rect class="bx" x="150" y="420" width="100" height="64" rx="8"/><text class="t" x="162" y="446">RGB LEDs</text><text class="s" x="162" y="466">strip</text>
+<rect class="bx" x="260" y="420" width="100" height="64" rx="8"/><text class="t" x="272" y="446">Sensors</text><text class="s" x="272" y="466">motion, light</text>
+<rect class="bx" x="340" y="160" width="210" height="56" rx="8"/>
+<text class="t" x="356" y="185">USB hub</text><text class="s" x="356" y="205">one cable to the laptop</text>
+<path class="ln" d="M350 216V386M350 254H360M350 298H360M350 342H360M350 386H360"/>
+<rect class="bx" x="360" y="236" width="190" height="36" rx="6"/><text class="t" x="372" y="259">Webcam</text>
+<rect class="bx" x="360" y="280" width="190" height="36" rx="6"/><text class="t" x="372" y="303">Mic + speakers</text>
+<rect class="bx" x="360" y="324" width="190" height="36" rx="6"/><text class="t" x="372" y="347">Keyboard + mouse</text>
+<rect class="bx" x="360" y="368" width="190" height="36" rx="6"/><text class="t" x="372" y="391">Monitor (DisplayLink)</text>
+<rect class="zc" x="596" y="16" width="348" height="300" rx="14"/>
+<text class="zl co" x="616" y="46">Cloud · AWS</text>
+<rect class="bx" x="620" y="66" width="300" height="56" rx="8"/><text class="t" x="636" y="90">PHP API</text><text class="s" x="636" y="110">desk check-ins, app requests</text>
+<rect class="bx" x="620" y="136" width="300" height="56" rx="8"/><text class="t" x="636" y="160">MySQL</text><text class="s" x="636" y="180">desks, users, settings, readings</text>
+<rect class="bx" x="620" y="206" width="300" height="56" rx="8"/><text class="t" x="636" y="230">Python analysis</text><text class="s" x="636" y="250">aggregates with result caching</text>
+<path class="ln" d="M770 122V134"/><path class="ln" d="M770 192V204"/>
+<rect class="zu" x="596" y="332" width="348" height="252" rx="14"/>
+<text class="zl cg" x="616" y="362">People</text>
+<rect class="bx" x="620" y="380" width="300" height="56" rx="8"/><text class="t" x="636" y="404">Employee's laptop</text><text class="s" x="636" y="424">plugs into the desk's USB hub</text>
+<rect class="bx" x="620" y="448" width="300" height="56" rx="8"/><text class="t" x="636" y="472">Phone · React Native app</text><text class="s" x="636" y="492">height, lighting, peripherals</text>
+<rect class="bx" x="620" y="516" width="300" height="56" rx="8"/><text class="t" x="636" y="540">Manager · web dashboard</text><text class="s" x="636" y="560">fleet status and settings</text>
+<path class="ln" d="M292 112L618 94" marker-start="url(#a1)" marker-end="url(#a1)"/>
+<text class="ll" x="455" y="92" text-anchor="middle">4G LTE · state + readings</text>
+<path class="ln" d="M618 476H592V150H292" marker-start="url(#a1)" marker-end="url(#a1)"/>
+<text class="ll" x="440" y="143" text-anchor="middle">Wi-Fi hotspot · app settings</text>
+<path class="ln" d="M618 408H580V188H552" marker-start="url(#a1)" marker-end="url(#a1)"/>
+<path class="ln" d="M922 544H932V94H922" marker-start="url(#a1)" marker-end="url(#a1)"/>
+</svg>

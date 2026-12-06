@@ -25,7 +25,7 @@ export const categories: PortfolioCategory[] = [
 		tagline: 'Systems, signals, and solder',
 		projects: [
 			{ title: 'Silent Comms Device', doneFor: 'Senior Design Project', timePeriod: [2022, 2023], blurb: 'Silent switches, bone conduction and haptics for non-verbal, non-visual comms.', link: '/project/speakeasy', image: '/projects/speakeasy/poster.jpg' },
-			{ title: 'IoT WFH Desk', doneFor: 'Inner Space Interior Design', timePeriod: [2020], blurb: 'Smart desk prototype, companion app, dashboard and telemetry pipeline.', link: '', image: '/thumbnails/hornbill.jpg' },
+			{ title: 'IoT WFH Desk', doneFor: 'Inner Space Interior Design', timePeriod: [2020], blurb: 'Smart desk prototype, companion app, dashboard and telemetry pipeline.', link: '/project/iot-wfh-desk', image: '/thumbnails/hornbill.jpg' },
 			{ title: 'Trashberry', doneFor: 'Personal', timePeriod: [2016, 2022], blurb: 'NFC reverse-vending machine that tracks and sorts litter.', link: '/project/trashberry', image: '/thumbnails/trashberry.jpg' },
 			{ title: 'Space Mission Escape Room', doneFor: 'Rice Escape Club', timePeriod: [2021, 2022], blurb: 'Chief EE: puzzle feasibility and lower-latency comms tools.', link: '', image: '/thumbnails/space.jpg' },
 			{ title: 'Steam Tunnel Escape Room', doneFor: 'Rice Escape Club', timePeriod: [2019, 2020], blurb: 'Host monitoring tools, a tuned thongophone puzzle and a light-up door.', link: '', image: '/thumbnails/steam.jpg' },

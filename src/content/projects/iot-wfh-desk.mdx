@@ -1,0 +1,41 @@
+---
+title: "IoT WFH Desk: A Smart Desk for Working From Home"
+excerpt: "A smart desk prototype for an interior design firm in Dubai, with a Raspberry Pi and 4G modem, an Arduino driving the motor and lights, a React Native app, and an AWS backend."
+---
+
+<video controls playsInline muted loop preload="metadata" poster="/projects/iot-wfh-desk/led-demo-poster.jpg" src="/projects/iot-wfh-desk/led-demo.mp4" className="block w-full rounded-xl">
+  Your browser does not support the video tag.
+</video>
+<p className="text-center text-[13px] text-noir-subtle">The prototype changing its light color from the app</p>
+
+In 2020, Inner Space, an interior design firm in Dubai, wanted to build a smart desk for people working from home. I worked on the electronics and software and built the first working prototype, including the hardware inside the desk, a phone app to control it, and a backend and dashboard.
+
+## The hardware
+
+The main board was a Raspberry Pi 4 with a Sixfab 4G HAT (Quectel EC25-E modem), which gave the desk its own internet connection and Wi-Fi hotspot. An Arduino Uno controlled the sit/stand mechanism and the LED lights and read a couple of sensors. It talked to the Pi over serial. The webcam, mic, speakers, keyboard and monitor all went through a USB hub in the desk, so you only had to plug one cable into your laptop.
+
+<LightboxImage src="/projects/iot-wfh-desk/architecture.svg" alt="Architecture: a Raspberry Pi 4 with 4G HAT and an Arduino Uno inside the desk, linked over serial; a USB hub for peripherals; an AWS backend reached over LTE; and the laptop, phone app and manager dashboard that connect to it" caption="How the prototype was put together" />
+
+<figure>
+  <div className="grid grid-cols-2 gap-2">
+    <LightboxImage src="/projects/iot-wfh-desk/pi-4g-hat.jpg" alt="Raspberry Pi 4 with a Sixfab 4G HAT and Quectel EC25-E modem" className="w-full aspect-[4/3] object-cover !m-0 rounded-lg" />
+    <LightboxImage src="/projects/iot-wfh-desk/desk-wiring.jpg" alt="Arduino Uno, relays and wiring mounted inside the desk frame" className="w-full aspect-[4/3] object-cover !m-0 rounded-lg" />
+  </div>
+  <figcaption className="text-center">The Pi and 4G HAT (left) and the wiring inside the desk (right)</figcaption>
+</figure>
+
+## The software
+
+I also wrote a React Native app for changing the desk's height and lights, and a backend on AWS using PHP and MySQL, with some Python for processing the data. There was also a web dashboard so the company could see and manage all its desks.
+
+## The wireless version
+
+In early 2021, I wrote a spec for a wireless version. In that version, the laptop would use the desk's peripherals over Wi-Fi, a phone could connect to the mic, speakers and keyboard over Bluetooth, and an HDMI switcher would handle the display.
+
+<figure>
+  <div className="grid grid-cols-2 gap-2">
+    <LightboxImage src="/projects/iot-wfh-desk/render-open.jpg" alt="Render of the desk open, with an integrated display" className="w-full aspect-[4/3] object-cover !m-0 rounded-lg" />
+    <LightboxImage src="/projects/iot-wfh-desk/render-closed.jpg" alt="Render of the desk closed behind a tambour door" className="w-full aspect-[4/3] object-cover !m-0 rounded-lg" />
+  </div>
+  <figcaption className="text-center">Inner Space's renders of the desk, open and closed</figcaption>
+</figure>
