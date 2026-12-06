@@ -1,0 +1,75 @@
+---
+title: "DelegatePal: Research Tools for MUN Delegates"
+excerpt: "A free research and organization tool for Model UN delegates that went from a four-button search page to a PHP app with shared binders, then to a serverless PWA used by 50,000+ people."
+---
+
+<LightboxImage src="/projects/delegatepal/dp2017-country.webp" alt="DelegatePal's country profile for Kenya: a map, a list of key fact categories, and links to the CIA World Factbook, UN speeches, the government website and other sources" caption="The country profile in the 2017 version" />
+
+DelegatePal is a research and organization tool for Model United Nations delegates. I built it with my brother Bassim while I was in high school, and I wrote the code. Over about two and a half years it went through four versions: a single search page, a PHP web app with accounts and shared binders, a serverless progressive web app, and an Android build of that app. It's still online at [delegatepal.com](https://delegatepal.com/) and has always been free.
+
+## The problem
+
+Preparing for an MUN conference means researching a country you don't represent in real life, a committee topic, and decades of UN documents on that topic. In 2016 that meant juggling the CIA World Factbook, Wikipedia, the UN's document search, NGO directories, and a news site or two, then printing everything into a binder to bring to committee. I wanted one place to do the research and one place to keep what I found.
+
+## Version 1: modelUNme (February 2016)
+
+<LightboxImage src="/projects/delegatepal/munme-search.webp" alt="The modelUNme page: a search box containing 'Syria' above four tiles for CNN, BBC, Wikipedia and The Economist" caption="modelUNme: type once, search four sources" />
+
+The first version was a single static page built in a day with jQuery. You typed a query once, and four tiles (CNN, BBC, Wikipedia and The Economist) opened that query on each site's own search. It saved retyping and nothing more, but it was enough to show the idea was worth building out.
+
+## Version 2: DelegatePal on a LAMP stack (June–July 2016)
+
+That summer I rebuilt it as a PHP and MySQL app and renamed it DelegatePal. It had two halves.
+
+**Research.** Instead of just forwarding queries, the app searched its own indexes of curated links from BBC, the CIA World Factbook, National Geographic, the UN, Wikipedia and FindTheData, and could hand a query straight to the WANGO NGO directory.
+
+**Notebooks and blocs.** Users signed up with email (with confirmation links and MX-record checks) or with Facebook Login. They could save notes into color-coded folders. A note could be text, a URL (with a generated link preview), an image, a PDF or a Word document. The feature I was proudest of was **blocs**: in MUN, delegates form blocs of allied countries to write resolutions together, so a bloc in DelegatePal was a shared notebook that others joined with a referral code.
+
+**Binder export.** Any folder could be merged into a single PDF to print or bring to committee. The server generated a cover page with mPDF, converted Word documents to PDF by running headless LibreOffice on the server, and stitched everything together with libmergepdf.
+
+This version taught me most of what I know about running a server the hard way. Shipping LibreOffice alongside a web app was heavy, user documents meant storage and privacy responsibilities, and every feature needed a database table and an endpoint.
+
+## Version 3: serverless DelegatePal (July 2017–2018)
+
+<LightboxImage src="/projects/delegatepal/dp2017-home.webp" alt="DelegatePal's 2017 interface: a Research / E-Binder toggle above buttons for Country, Topic, Resolutions, UN, Treaties, NGOs, Headlines, Resources and Feedback" caption="The 2017 version, split into Research and E-Binder" />
+
+For the next version I removed the server entirely. The site became static HTML, CSS and JavaScript on GitHub Pages, and I moved the work into two places: precomputed JSON datasets shipped with the site, and APIs called from the browser.
+
+The research side grew into nine tools:
+
+- **Country Profile:** maps and facts for 183 countries from the CIA World Factbook, plus links to each country's UN speeches, government site, UN mission, BBC timeline, UNICEF stats and trade data, and live headlines.
+- **Topic Background:** a Wikipedia summary through the MediaWiki API (with handling for disambiguation pages), key terms, related news from Google News RSS, and related videos from the YouTube Data API.
+- **Resolution Search:** instant search across about 16,000 General Assembly resolutions, 2,400 Security Council resolutions and 2,100 Secretary-General reports, with stopword filtering and highlighted matches, each linking to the official UN document.
+- **UN Directory, Treaties and Conventions, and NGO Directory:** browsable directories of UN bodies, international treaties grouped by topic, and UN-accredited NGOs.
+- **Latest Headlines** from Reuters, Google News and UN News, **Tips and Strategies** for delegates, and a feedback form.
+
+<LightboxImage src="/projects/delegatepal/dp2017-resolutions.webp" alt="Resolution search for 'climate change' showing General Assembly resolutions from 1993 to 2009 with the matched words highlighted" caption="Resolution search runs entirely in the browser" />
+
+**The E-Binder** replaced the old notebooks. Instead of storing user content myself, it signs in with Google and keeps each user's folders and links in their own Google Drive, in the app's hidden `appDataFolder`. Users own their data, and I had no database to run or secure.
+
+I also turned it into a progressive web app. A service worker caches the interface and the core datasets, so the site loads quickly and parts of it keep working offline. I moved JSON processing into a web worker, cleaned up the Factbook data, added accessibility fixes, and in August 2017 redesigned the desktop layout. Around 110 commits went into this version.
+
+The user count shown on the site grew from 7,000 in August 2017 to 50,000 by the end of that year. In 2018 the site also carried a banner for MUNImpact.
+
+## Version 4: Android app and an unshipped redesign (2017–2018)
+
+<figure>
+  <div className="grid grid-cols-[1fr_2.2fr] gap-3 items-start">
+    <LightboxImage src="/projects/delegatepal/app-home.webp" alt="DelegatePal on a phone-sized screen, with the section buttons wrapping onto three rows above the country list" className="w-full !m-0 rounded-lg" />
+    <LightboxImage src="/projects/delegatepal/redesign-home.webp" alt="The 2018 redesign: a purple gradient header with a gavel logo, a tab bar of sections, and a world map beside the country search" className="w-full !m-0 rounded-lg" />
+  </div>
+  <figcaption>The PhoneGap Android app (left) and the 2018 redesign (right)</figcaption>
+</figure>
+
+Because the site was already static, packaging it as a mobile app was mostly configuration. In September 2017 I wrapped it with PhoneGap/Cordova and published it on Google Play.
+
+In early 2018 I started a redesign with a tab bar, a new logo and a clickable world map for picking countries. I didn't finish it before college, so the 2017 version is the one that's still live.
+
+## What I learned
+
+- **Removing the server was the biggest improvement.** Going from PHP and MySQL to a static site with precomputed data made DelegatePal faster, free to host, and able to keep running for years with no maintenance.
+- **Let users own their data.** Storing binders in each user's Google Drive removed a whole class of problems (storage, backups, breaches) that the PHP version had.
+- **Precompute what you can.** Resolution search is fast because the index ships as JSON and is searched in the browser, not because of a clever backend.
+- **Start small.** modelUNme was trivial, but every later version kept its core idea: one search box in front of many sources.
+
+<a href="https://delegatepal.com/" target="_blank" rel="noopener noreferrer">Try DelegatePal →</a>

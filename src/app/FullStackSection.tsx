@@ -24,7 +24,7 @@ const webItems = [
 		image: "/thumbnails/thresher.png",
 	},
 	{
-		link: "https://delegatepal.com/",
+		link: "/project/delegatepal",
 		title: "DelegatePal",
 		doneFor: "Personal",
 		timePeriod: [2016, 2018],
