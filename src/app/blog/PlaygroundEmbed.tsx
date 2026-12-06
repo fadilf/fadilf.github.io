@@ -55,18 +55,18 @@ export default function PlaygroundEmbed({ src, title = "Playground", height = 64
       ref={boxRef}
       className={
         pinned
-          ? "fixed inset-0 z-[100] flex flex-col bg-apple-black"
+          ? "fixed inset-0 z-[100] flex flex-col bg-noir-bg"
           : `not-prose flex flex-col overflow-hidden ${
-              full ? "bg-apple-black" : "bg-apple-card my-6 rounded-xl border border-apple-cardborder"
+              full ? "bg-noir-bg" : "bg-noir-panel my-6 rounded-sm border border-noir-line"
             }`
       }
     >
-      <div className="flex items-center justify-between px-4 py-2 border-b border-apple-cardborder/60">
-        <span className="text-sm text-apple-lightgray">{title}</span>
+      <div className="flex items-center justify-between px-4 py-2 border-b border-noir-line">
+        <span className="text-sm text-noir-subtle">{title}</span>
         <button
           type="button"
           onClick={toggle}
-          className="text-sm font-medium text-apple-text px-3 py-1 rounded-md hover:bg-apple-surface transition-colors cursor-pointer"
+          className="text-sm font-medium text-noir-text px-3 py-1 rounded-md hover:bg-noir-raised transition-colors cursor-pointer"
         >
           {expanded ? "Exit full screen" : "Full screen"}
         </button>

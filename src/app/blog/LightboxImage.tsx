@@ -54,7 +54,7 @@ export default function LightboxImage({ src, alt, className, style, caption }: L
       {open &&
         createPortal(
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-8 cursor-zoom-out"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-noir-bg/95 p-4 sm:p-8 cursor-zoom-out"
             onClick={() => setOpen(false)}
             role="dialog"
             aria-modal="true"
@@ -62,7 +62,7 @@ export default function LightboxImage({ src, alt, className, style, caption }: L
             <button
               type="button"
               aria-label="Close"
-              className="absolute top-4 right-4 text-white text-3xl leading-none hover:text-apple-gray transition-colors"
+              className="absolute top-4 right-4 text-white text-3xl leading-none hover:text-noir-muted transition-colors"
               onClick={() => setOpen(false)}
             >
               &times;
@@ -71,7 +71,7 @@ export default function LightboxImage({ src, alt, className, style, caption }: L
             <img
               src={src}
               alt={alt}
-              className="max-h-full max-w-full object-contain rounded-lg cursor-zoom-out"
+              className="max-h-full max-w-full object-contain rounded-sm cursor-zoom-out"
               onClick={(e) => e.stopPropagation()}
             />
           </div>,

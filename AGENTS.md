@@ -19,29 +19,31 @@ Pushing to `master` triggers `.github/workflows/deploy.yml`, which builds the si
 Next.js 15 App Router site, statically exported (`output: 'export'` in `next.config.js`). Because of the static export, there are no API routes, no server runtime, and no dynamic rendering. Every dynamic route must implement `generateStaticParams`.
 
 **Routes:**
-- `/` (`src/app/page.tsx`): the portfolio, a single scrollable page with anchor navigation (`#electronics`, `#ai`, `#fullstack`). The sections are Header, JigsawSection, ElectronicsSection, AIMLSection, and FullStackSection.
+- `/` (`src/app/page.tsx`): the portfolio. A sidebar intro plus a category switcher (Electronics, AI/ML/Data, Full Stack) next to an image grid of the active category's projects. `/#electronics`, `/#ai` and `/#fullstack` open that category directly.
 - `/blog` and `/blog/[slug]`: blog posts read from `src/content/blog/*.mdx`.
-- `/project/[slug]`: long-form project pages read from `src/content/projects/*.mdx`. Only a placeholder exists so far.
+- `/project/[slug]`: long-form project pages read from `src/content/projects/*.mdx`.
+- `src/app/not-found.tsx`: the 404 page (exported as `out/404.html`).
 
 **Home page:**
-- `page.tsx` is a client component, so all of its sections run in the browser. They use Intersection Observer, Typed.js, and Three.js.
-- Project data is hardcoded as arrays inside each section component.
-- 3D models (`.glb` files in `public/3d/`) are rendered with React Three Fiber, and their animations start when they scroll into view, via `useFrame`.
-- ProjectCard uses a seeded PRNG (`mulberry32`) so the random lighting effects stay the same on every render.
-- Scroll-reveal transitions use the `transition-hidden` → `show` classes, which the Intersection Observer in `page.tsx` toggles. Those classes, the keyframe animations, and the small-screen media queries (600px, 440px) live in `src/app/FrontPageStyle.css`.
+- `page.tsx` is a server component holding the intro; `ProjectBrowser.tsx` is the client component with the switcher and grid.
+- Project data lives in `src/lib/portfolio.ts`, grouped by category. Each project has a short `blurb` shown under its image.
+- The categories auto-cycle every 5 s until the visitor clicks or focuses one, opens a `#hash` link, or has reduced motion turned on. Hovering the grid pauses the cycle.
+- Every page except the home page starts with `SiteHeader.tsx` (name plus Work / Blog / GitHub / LinkedIn).
 
 **Blog and project content:**
 - `src/lib/blog.ts` and `src/lib/projects.ts` read the MDX files with `gray-matter`. The filename (minus `.mdx`) is the slug.
 - Blog frontmatter: `title`, `date` (`"YYYY-MM-DD"`, which also sets the sort order, newest first), `excerpt`. Project frontmatter: `title`, `excerpt`.
-- `src/app/blog/MdxArticle.tsx` renders both blogs and projects with `next-mdx-remote/rsc` and `rehype-pretty-code` (Shiki, `github-light` theme). It also sets the shared prose styling.
+- `src/app/blog/MdxArticle.tsx` renders both blogs and projects with `next-mdx-remote/rsc` and `rehype-pretty-code` (Shiki, `github-dark-dimmed` theme). It also sets the shared prose styling.
 - MDX components available in posts: `LightboxImage` (also used for every Markdown image), `ExpandableCard`, and `PlaygroundEmbed` (an iframe for embedding a static web app). To make a new component available, add it to the `components` map in `MdxArticle.tsx`.
 - Each post's static assets go in `public/blogs/<slug>/` and are referenced by absolute path (e.g. `/blogs/<slug>/image.png`). URL-encode spaces in filenames.
 
 **Path alias:** `@/*` maps to `./src/*`.
 
-**Styling:** Tailwind CSS 3 with a light green/blue theme. The page background is a gradient set in `layout.tsx`. Use the custom `apple-*` color tokens defined in `tailwind.config.js` (`apple-text`, `apple-blue`, `apple-card`, etc.) instead of raw colors. The `@tailwindcss/typography` plugin styles the MDX prose. Complex animations use CSS keyframes in `FrontPageStyle.css` rather than Tailwind.
+**Styling:** Tailwind CSS 3 with a dark "noir" theme: near-black background, warm-white text, Atkinson Hyperlegible Next (self-hosted through `@fontsource-variable/atkinson-hyperlegible-next`, so builds need no network). Use the `noir-*` color tokens in `tailwind.config.js` (`noir-bg`, `noir-text`, `noir-muted`, `noir-line`, etc.) instead of raw colors. The `@tailwindcss/typography` plugin styles the MDX prose.
 
-**3D models:** `Robot.tsx`, `LCD.tsx`, and `Design.tsx` are auto-generated from GLTF files with [gltfjsx](https://github.com/pmndrs/gltfjsx). Regenerate them with gltfjsx instead of editing them by hand.
+**Texture effects:**
+- Film grain: the fixed `.film-grain` overlay in `layout.tsx`, styled in `globals.css` (a tiled SVG noise image at 5% opacity).
+- "Aged lit sign" text: add the `smudge` class to an element. It applies the SVG filter `#smudge` defined once in `layout.tsx` (a faint warm glow, uneven grime and a slight warp). Use it on headings, navigation and short labels, not on long paragraphs or images.
 
 ## Repository notes
 

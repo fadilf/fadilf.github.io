@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAllProjectSlugs, getProjectBySlug } from '@/lib/projects';
 import MdxArticle from '../../blog/MdxArticle';
+import SiteHeader from '../../SiteHeader';
 
 // No /project index page exists; these pages are linked to directly from the home page.
 export function generateStaticParams() {
@@ -21,22 +22,28 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   if (!project) notFound();
 
+  // "LED Visualizer: Music You Can See" -> title "LED Visualizer", subtitle "Music You Can See"
+  const split = project.title.indexOf(': ');
+  const title = split > 0 ? project.title.slice(0, split) : project.title;
+  const subtitle = split > 0 ? project.title.slice(split + 2) : undefined;
+
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-20 pb-16">
-      <Link href="/" className="text-apple-lightgray hover:text-apple-text transition-colors duration-300">
-        &larr; Home
-      </Link>
+    <div className="px-5 pb-24 pt-8 sm:px-6 sm:pt-10">
+      <SiteHeader current="work" />
 
-      <article className="mt-8">
-        <h1 className="text-4xl font-bold text-apple-text mt-2 mb-8">{project.title}</h1>
+      <div className="mx-auto mt-12 flex max-w-[1200px] flex-wrap items-start gap-x-14 gap-y-10 sm:mt-14">
+        <aside className="smudge flex w-full flex-col gap-4 lg:sticky lg:top-10 lg:max-w-[280px] lg:flex-[1_1_240px]">
+          <Link href="/" className="text-sm text-noir-subtle hover:text-noir-text">&larr; All work</Link>
+          <h1 className="text-[32px] font-bold leading-[1.05] tracking-[-0.02em] sm:text-[36px]">{title}</h1>
+          {subtitle && <p className="text-base text-noir-muted">{subtitle}</p>}
+          {project.excerpt && (
+            <p className="border-t border-noir-line pt-4 text-[13px] leading-relaxed text-noir-subtle">{project.excerpt}</p>
+          )}
+        </aside>
 
-        <MdxArticle source={project.content} />
-      </article>
-
-      <div className="mt-12 pt-8 border-t border-apple-cardborder">
-        <Link href="/" className="text-apple-lightgray hover:text-apple-text transition-colors duration-300">
-          &larr; Home
-        </Link>
+        <article className="min-w-0 max-w-[720px] flex-[999_1_560px]">
+          <MdxArticle source={project.content} />
+        </article>
       </div>
     </div>
   );
