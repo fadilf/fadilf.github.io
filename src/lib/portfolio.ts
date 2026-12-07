@@ -26,6 +26,7 @@ export interface PortfolioProject {
 }
 
 export const projects: PortfolioProject[] = [
+	{ title: 'notedown', doneFor: 'Personal', timePeriod: [2026], blurb: 'Android dictation into any text field, with AI cleanup into lists and checklists.', link: 'https://github.com/fadilf/notedown', image: '/thumbnails/notedown.jpg', tags: ['ai', 'web'] },
 	{ title: 'g-speak', doneFor: 'Personal', timePeriod: [2026], blurb: 'An OpenCode fork that understands LabVIEW graphical code without fine-tuning.', link: '/blog/g-speak', image: '/blogs/g-speak/start.png', tags: ['ai', 'tools'] },
 	{ title: 'Rice Archives OCR', doneFor: 'Personal', timePeriod: [2026], blurb: 'Cloud OCR over a century of Rice student publications.', link: 'https://github.com/fadilf/rice-student-publications-ocr', image: '/blogs/thresher/food-riot-1918.png', tags: ['ai', 'data'] },
 	{ title: 'Sky Sight', doneFor: 'Personal', timePeriod: [2026], blurb: 'A Pokédex for the sky: learn to classify Houston’s clouds.', link: 'https://github.com/fadilf/sky-sight', image: '/thumbnails/sky-sight.png', tags: ['ai', 'play'] },
