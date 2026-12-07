@@ -14,7 +14,7 @@ function Intro() {
 		<div className='flex flex-col gap-4'>
 			<div className='flex items-center gap-4 sm:flex-col sm:items-start'>
 				{/* eslint-disable-next-line @next/next/no-img-element */}
-				<img src='/pre_grad.jpg' alt='Fadil Eledath' width={64} height={64} className='h-14 w-14 shrink-0 rounded object-cover sm:h-16 sm:w-16' />
+				<img src='/headshot.jpg' alt='Fadil Eledath' width={64} height={64} className='h-14 w-14 shrink-0 rounded object-cover sm:h-16 sm:w-16' />
 				<h1 className='text-[32px] font-bold leading-none tracking-[-0.02em] sm:text-[40px]'>Fadil Eledath</h1>
 			</div>
 			<p className='text-[15px] leading-normal text-noir-muted'>
