@@ -53,25 +53,8 @@ html {
   filter: url(#smudge);
 }
 
-/* Fill line under the active category while the categories auto-cycle. */
-@keyframes cycle-fill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-.cycle-bar {
-  display: block;
-  height: 1px;
-  background: #f1ebe0;
-  transform-origin: left;
-  animation: cycle-fill linear forwards;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .cycle-bar {
-    animation: none;
   }
 }

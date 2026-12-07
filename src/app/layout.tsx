@@ -27,7 +27,7 @@ export default function RootLayout({
 					`}
 				</Script>
 			</head>
-			<body className='min-h-screen bg-noir-bg font-sans text-noir-text antialiased overflow-x-hidden'>
+			<body className='min-h-screen bg-noir-bg font-sans text-noir-text antialiased overflow-x-clip'>
 				<SmudgeFilter />
 				<main>
 					{children}

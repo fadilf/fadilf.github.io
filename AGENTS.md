@@ -19,15 +19,16 @@ Pushing to `master` triggers `.github/workflows/deploy.yml`, which builds the si
 Next.js 15 App Router site, statically exported (`output: 'export'` in `next.config.js`). Because of the static export, there are no API routes, no server runtime, and no dynamic rendering. Every dynamic route must implement `generateStaticParams`.
 
 **Routes:**
-- `/` (`src/app/page.tsx`): the portfolio. A sidebar intro plus a category switcher (Electronics, AI/ML/Data, Full Stack) next to an image grid of the active category's projects. `/#electronics`, `/#ai` and `/#fullstack` open that category directly.
+- `/` (`src/app/page.tsx`): the portfolio. A sidebar intro plus a tag list (Hardware, AI, Data, Web, Tools, Play) next to one image grid of every project. `/#hardware`, `/#ai`, etc. open with that tag highlighted; the old `/#electronics` and `/#fullstack` links map to Hardware and Web.
 - `/blog` and `/blog/[slug]`: blog posts read from `src/content/blog/*.mdx`.
 - `/project/[slug]`: long-form project pages read from `src/content/projects/*.mdx`.
 - `src/app/not-found.tsx`: the 404 page (exported as `out/404.html`).
 
 **Home page:**
-- `page.tsx` is a server component holding the intro; `ProjectBrowser.tsx` is the client component with the switcher and grid.
-- Project data lives in `src/lib/portfolio.ts`, grouped by category. Each project has a short `blurb` shown under its image.
-- The categories auto-cycle every 5 s until the visitor clicks or focuses one, opens a `#hash` link, or has reduced motion turned on. Hovering the grid pauses the cycle.
+- `page.tsx` is a server component holding the intro; `ProjectBrowser.tsx` is the client component with the tag list and grid.
+- Project data lives in `src/lib/portfolio.ts`: the `tags` list and one flat `projects` list, newest first. Each project has a short `blurb` shown under its image and one or more `tags`.
+- Picking a tag highlights its projects and dims the rest (lower opacity, greyscale); picking it again clears it. On wide screens the tag list sticks beside the grid; below `lg` it becomes a sticky, horizontally scrolling chip bar.
+- Sticky positioning depends on `<body>` using `overflow-x-clip`, not `overflow-x-hidden` (which makes the body a scroll container and stops anything sticking).
 - Every page except the home page starts with `SiteHeader.tsx` (name plus Work / Blog / GitHub / LinkedIn).
 
 **Blog and project content:**
