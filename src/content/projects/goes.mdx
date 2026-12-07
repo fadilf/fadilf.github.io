@@ -1,0 +1,21 @@
+---
+title: "GOES Display: Earth and Moon, Live"
+excerpt: "A Raspberry Pi display that shows the latest GOES-19 image of Earth next to the current Moon, viewed through magnifying lenses set in a foam front."
+---
+
+<LightboxImage src="/projects/goes/display.jpg" alt="A black foam-fronted display on a shelf showing the Moon through a small round lens and Earth through a larger one" caption="The Moon and Earth, each under its own lens" />
+
+GOES Display is a small screen that shows Earth and the Moon as they look right now. Earth comes from GOES-19, NOAA's geostationary weather satellite, which photographs the full disk of the planet every 10 minutes. The Moon comes from NASA's Dial-A-Moon service, which renders its phase and orientation for the current hour.
+
+## Lenses and foam
+
+A flat screen showing two circles looks like a screen. To make it feel more like looking at the real thing, I put a magnifying lens over each body and surrounded the lenses with black foam, which hides the rest of the display and leaves the two bodies floating in the dark.
+
+## How it works
+
+A Python program on a Raspberry Pi fetches the latest full-disk GEOCOLOR image from NOAA and the matching moon frame from NASA, then draws them side by side. It writes straight to the Linux framebuffer, so there's no browser, no desktop, and no windowing system. That keeps it light enough to run on a Raspberry Pi Zero W.
+
+- **Two modes.** It can show the latest image and refresh it every 10 minutes, or play a timelapse of recent frames with crossfades between them.
+- **Handling gaps.** If NOAA hasn't published the newest frame yet, it steps back 10 minutes at a time and tries again. If the moon fetch fails, it keeps the last moon image instead of leaving a blank.
+- **Layout in a config file.** The size of each body, the gap between them, and their vertical offsets are all set in `config.ini`, so the image can be lined up with the lenses without touching the code.
+- **Runs unattended.** It runs as a systemd service, so it starts on boot and restarts on its own.
