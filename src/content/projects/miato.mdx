@@ -1,0 +1,34 @@
+---
+title: "Miato: A Hub Without Wires"
+excerpt: "A modular smart-home hub built around a Raspberry Pi that powers its lamp, fan, and USB charger modules by induction and controls them over RF from a web app."
+---
+
+<video controls playsInline muted loop preload="metadata" poster="/projects/miato/demo-poster.jpg" src="/projects/miato/demo.mp4" className="block w-full max-w-[480px] mx-auto rounded-xl">
+  Your browser does not support the video tag.
+</video>
+
+*The fan module powers on when it's set on the brick, with no cables.*
+
+Miato was a modular smart-home hub I built in 9th grade. A Raspberry Pi inside the "brick" hosted a web app, so I could control it remotely from any browser, and it relayed commands to each module over RF. Each module was powered by induction from a coil in the brick's lid. There were three modules: a lamp, a fan, and a USB charger. To use one, you set it on the brick, and it powered up with no cables.
+
+## From wired to wireless
+
+The first prototype connected each module to the hub with USB cables. That worked, but the clutter of cords undercut the whole idea. In the second version, a coil in the lid handled power and RF handled control, so there was no physical connection between the hub and the modules.
+
+<LightboxImage src="/projects/miato/wired-prototype.jpg" alt="A clear plastic box holding a Raspberry Pi and a USB hub, with cables running out to a module" caption="First prototype: the Pi and USB hub in a plastic box, with modules connected by cable" />
+
+<LightboxImage src="/projects/miato/hub-interior.jpg" alt="The open Miato brick: a Raspberry Pi, a USB hub, and a small RF board inside, with a coil taped to the underside of the lid" caption="Second prototype: the Raspberry Pi, USB hub, and RF board, with the transmitter coil taped inside the lid" />
+
+<LightboxImage src="/projects/miato/module-coil.jpg" alt="An open Miato module showing a copper receiver coil, an RF receiver board, and a USB port" caption="Inside a module: the receiver coil, the RF receiver board, and the USB output" />
+
+## Exhibition
+
+I showed Miato at Innovator Abu Dhabi 2016, run by the Abu Dhabi Education Council and the Abu Dhabi Technology Development Committee.
+
+<figure>
+  <div className="grid grid-cols-2 gap-2">
+    <LightboxImage src="/projects/miato/booth.jpg" alt="The Miato Brick booth, number 133, with a poster describing the lamp, fan, and USB port modules" className="w-full h-full object-cover !m-0 rounded-lg" />
+    <LightboxImage src="/projects/miato/demo-to-visitor.jpg" alt="Explaining the Miato brick to a visitor at the booth" className="w-full h-full object-cover !m-0 rounded-lg" />
+  </div>
+  <figcaption>Booth 133, and demonstrating the brick to visitors</figcaption>
+</figure>

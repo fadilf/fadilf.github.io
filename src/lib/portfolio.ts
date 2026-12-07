@@ -51,6 +51,7 @@ export const projects: PortfolioProject[] = [
 	{ title: 'Loan Default Prediction', doneFor: 'SA Home Loans', timePeriod: [2020], blurb: 'Payment-method opt-out prediction across 20,000 applicants.', link: '', image: '/thumbnails/sahl.jpg', tags: ['ai', 'data'] },
 	{ title: 'Productivity Period', doneFor: 'Hackrice Hackathon', timePeriod: [2019], blurb: 'A Chrome extension with a timer synced across devices for group study.', link: 'https://github.com/fadilf/productivity-period', image: '/thumbnails/productivity.png', tags: ['web'] },
 	{ title: 'DelegatePal', doneFor: 'Personal', timePeriod: [2016, 2018], blurb: 'MUN research tools, now serverless on the Google Drive API.', link: '/project/delegatepal', image: '/thumbnails/dp.png', tags: ['web'] },
+	{ title: 'Miato', doneFor: 'Personal', timePeriod: [2016], blurb: 'A Raspberry Pi hub that powers its modules by induction and runs them from a web app.', link: '/project/miato', image: '/thumbnails/miato.webp', tags: ['hardware', 'web'] },
 ];
 
 // [2022, 2023] -> "2022–23", [2016, 2022] -> "2016–22", [2024] -> "2024"
