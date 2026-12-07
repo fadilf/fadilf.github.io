@@ -12,7 +12,8 @@ const isTag = (id: string): id is TagId => tags.some((t) => t.id === id);
 const countFor = (id: Selection) => (id === 'all' ? projects.length : projects.filter((p) => p.tags.includes(id)).length);
 
 // Home page body: intro + tag list on the left, every project in one grid on the right.
-// Picking a tag highlights its projects and dims the rest; picking it again clears it.
+// Picking a tag frames its projects with a grainy underlight and slightly fades the rest;
+// picking it again clears it.
 // On wide screens the tag list sticks beside the grid; on narrow screens it becomes a
 // sticky, horizontally scrolling chip bar above the grid.
 export default function ProjectBrowser({ intro }: { intro: React.ReactNode }) {
@@ -110,15 +111,27 @@ export default function ProjectBrowser({ intro }: { intro: React.ReactNode }) {
 }
 
 function ProjectTile({ project, selected }: { project: PortfolioProject; selected: Selection }) {
-	const lit = selected === 'all' || project.tags.includes(selected);
-	// Put the highlighted tag first so it lines up across the lit tiles.
+	const filtering = selected !== 'all';
+	const framed = filtering && project.tags.includes(selected);
+	const faded = filtering && !framed;
+	const selectedLabel = tags.find((t) => t.id === selected)?.label;
+	// Put the highlighted tag first so it lines up across the framed tiles.
 	const ordered = [...project.tags].sort((a, b) => Number(b === selected) - Number(a === selected));
 
 	const body = (
 		<>
-			<div className={`aspect-[4/3] overflow-hidden rounded-sm border bg-noir-panel transition-colors duration-200 group-hover:border-noir-strong ${lit && selected !== 'all' ? 'border-noir-strong' : 'border-noir-line'}`}>
-				{/* eslint-disable-next-line @next/next/no-img-element */}
-				<img src={project.image} alt='' loading='lazy' className='h-full w-full object-cover opacity-90 transition-opacity duration-200 group-hover:opacity-100' />
+			<div className='relative'>
+				{/* Underlight: a rounded block inset behind the image, blurred and grained by #noisyGlow (layout.tsx). */}
+				{framed && <span aria-hidden='true' className='pointer-events-none absolute inset-5 rounded-[10%] bg-noir-text [filter:url(#noisyGlow)]' />}
+				<div className={`relative aspect-[4/3] overflow-hidden rounded-sm border bg-noir-panel transition-[border-color,box-shadow] duration-200 ${framed ? 'border-noir-text shadow-[0_0_0_1px_theme(colors.noir.text)]' : 'border-noir-line group-hover:border-noir-strong'}`}>
+					{/* eslint-disable-next-line @next/next/no-img-element */}
+					<img src={project.image} alt='' loading='lazy' className='h-full w-full object-cover opacity-90 transition-opacity duration-200 group-hover:opacity-100' />
+					{framed && (
+						<span className='absolute left-2 top-2 rounded-sm bg-noir-text px-[7px] py-[3px] text-[11px] font-bold uppercase tracking-[0.06em] text-noir-bg'>
+							{selectedLabel}
+						</span>
+					)}
+				</div>
 			</div>
 			<div className='smudge flex flex-col gap-1'>
 				<span className='text-[15px] font-semibold leading-tight tracking-[-0.01em] text-noir-text'>{project.title}</span>
@@ -138,8 +151,8 @@ function ProjectTile({ project, selected }: { project: PortfolioProject; selecte
 		</>
 	);
 
-	// Dimmed tiles stay clickable; hover and keyboard focus bring them back up.
-	const className = `group flex flex-col gap-2.5 transition-[opacity,filter] duration-300 motion-reduce:transition-none ${lit ? '' : 'opacity-[0.22] grayscale hover:opacity-60 focus-visible:opacity-100 focus-visible:grayscale-0'}`;
+	// Untagged tiles fade only slightly and come back on hover or keyboard focus.
+	const className = `group flex flex-col gap-2.5 transition-opacity duration-200 motion-reduce:transition-none ${faded ? 'opacity-70 hover:opacity-100 focus-visible:opacity-100' : ''}`;
 	if (!project.link) return <div className={className}>{body}</div>;
 	if (project.link.startsWith('/')) return <Link href={project.link} className={className}>{body}</Link>;
 	return <a href={project.link} target='_blank' rel='noopener noreferrer' className={className}>{body}</a>;

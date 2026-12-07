@@ -38,7 +38,8 @@ export default function RootLayout({
 	)
 }
 
-// The "aged lit sign" text effect, used through the .smudge class.
+// SVG filters shared by the whole site. #smudge is the "aged lit sign" text effect, used through
+// the .smudge class; #noisyGlow is defined below it.
 // Tuned values: smudge strength 0.4, yellow 0.05 (from the design canvas).
 //  - warp: the letters wobble slightly behind uneven glass
 //  - halo: a faint warm glow around each letter
@@ -58,6 +59,19 @@ function SmudgeFilter() {
 				<feMerge>
 					<feMergeNode in='warmHalo' />
 					<feMergeNode in='dirty' />
+				</feMerge>
+			</filter>
+			{/* Grainy underlight behind the home page's highlighted project tiles (ProjectBrowser.tsx).
+			    Tuned on the design canvas: strength 1, blur 19, colour #f2e0c2, grain 0.5 / contrast 4, soft 0.85. */}
+			<filter id='noisyGlow' x='-60%' y='-80%' width='220%' height='260%' colorInterpolationFilters='sRGB'>
+				<feGaussianBlur in='SourceAlpha' stdDeviation={19} result='blur' />
+				<feTurbulence type='fractalNoise' baseFrequency={0.5} numOctaves={3} seed={4} stitchTiles='stitch' result='noise' />
+				<feColorMatrix in='noise' type='matrix' values='0 0 0 0 0.949  0 0 0 0 0.878  0 0 0 0 0.761  4 0 0 0 -1.4' result='grain' />
+				<feComposite in='grain' in2='blur' operator='in' result='grainyHalo' />
+				<feColorMatrix in='blur' type='matrix' values='0 0 0 0 0.949  0 0 0 0 0.878  0 0 0 0 0.761  0 0 0 0.85 0' result='softHalo' />
+				<feMerge>
+					<feMergeNode in='softHalo' />
+					<feMergeNode in='grainyHalo' />
 				</feMerge>
 			</filter>
 		</svg>

@@ -27,7 +27,7 @@ Next.js 15 App Router site, statically exported (`output: 'export'` in `next.con
 **Home page:**
 - `page.tsx` is a server component holding the intro; `ProjectBrowser.tsx` is the client component with the tag list and grid.
 - Project data lives in `src/lib/portfolio.ts`: the `tags` list and one flat `projects` list, newest first. Each project has a short `blurb` shown under its image and one or more `tags`.
-- Picking a tag highlights its projects and dims the rest (lower opacity, greyscale); picking it again clears it. On wide screens the tag list sticks beside the grid; below `lg` it becomes a sticky, horizontally scrolling chip bar.
+- Picking a tag frames its projects (warm-white border, tag label on the image, and a grainy underlight from the `#noisyGlow` SVG filter in `layout.tsx`) and fades the rest to 70% opacity until hovered or focused; picking it again clears it. On wide screens the tag list sticks beside the grid; below `lg` it becomes a sticky, horizontally scrolling chip bar.
 - Sticky positioning depends on `<body>` using `overflow-x-clip`, not `overflow-x-hidden` (which makes the body a scroll container and stops anything sticking).
 - Every page except the home page starts with `SiteHeader.tsx` (name plus Work / Blog / GitHub / LinkedIn).
 
