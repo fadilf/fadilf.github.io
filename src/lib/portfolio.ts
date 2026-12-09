@@ -60,7 +60,7 @@ export const projects: PortfolioProject[] = [
 	{ title: 'Maverick Youth', doneFor: 'Personal', timePeriod: [2014, 2018], blurb: 'Co-founded a site where students worldwide published 330+ articles on issues they cared about.', link: '', image: '/thumbnails/maverick-youth.jpg', tags: ['web'] },
 	{ title: 'Miato', doneFor: 'Personal', timePeriod: [2016], blurb: 'A Raspberry Pi hub that powers its modules by induction and runs them from a web app.', link: '/project/miato', image: '/thumbnails/miato.webp', tags: ['hardware', 'web'] },
 	{ title: 'Project Taraxacum', doneFor: 'World Robot Olympiad', timePeriod: [2015], blurb: 'A dandelion-inspired soil-sampling rover driven over the internet. UAE champion, 10th worldwide.', link: '/project/taraxacum', image: '/thumbnails/taraxacum.jpg', tags: ['hardware', 'web'] },
-	{ title: 'Project Theseus', doneFor: 'World Robot Olympiad', timePeriod: [2014], blurb: 'A LEGO Moon rover steered by head and hand motion. 1st at the UAE national final.', link: '/project/theseus', image: '/thumbnails/theseus.jpg', tags: ['hardware'] },
+	{ title: 'Project Theseus', doneFor: 'World Robot Olympiad', timePeriod: [2014], blurb: 'A LEGO Moon rover steered by head and hand motion. 1st at WRO Dubai.', link: '/project/theseus', image: '/thumbnails/theseus.jpg', tags: ['hardware'] },
 	{ title: 'The Oasis Robots', doneFor: 'World Robot Olympiad', timePeriod: [2013], blurb: 'LEGO robots to clean and promote Oman’s ancient Aflaj channels. 5th at the world final.', link: '/project/oasis-robots', image: '/thumbnails/oasis-robots.jpg', tags: ['hardware'] },
 ];
 
