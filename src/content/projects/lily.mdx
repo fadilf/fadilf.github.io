@@ -1,0 +1,53 @@
+---
+title: "Project Lily: Clean Water After a Flood"
+excerpt: "A solar-powered robot that floats on floodwater, filters it into drinking water, and calls rescuers to whoever picks it up. Built for FIRST LEGO League, where it won first place for Most Innovative Solution at FLL MENA 2018 in Egypt."
+---
+
+<LightboxImage src="/projects/lily/prototype.jpg" alt="The white faceted shell of the Lily prototype, open, with an Arduino and breadboard inside" caption="The Lily prototype, with its electronics inside the shell" />
+
+Project Lily was my team's project for the 2017–18 season of FIRST LEGO League, Hydro Dynamics, which was about water. We were a team of nine from the Fun Robotics club in Dubai, and I led the project: planning, research, design, and programming.
+
+## The problem
+
+After a flood, the most urgent shortage is, ironically, water. Floodwater overflows into reservoirs and contaminates them, and they can't be used again until it drains. In the meantime, people stranded by the flood have nothing safe to drink.
+
+This is getting worse. Rising sea levels make coastal areas more prone to flooding, and many of the most exposed coastal countries are developing nations with the fewest resources to respond. A UN report on weather-related disasters found that floods affected 2.3 billion people between 1995 and 2015, more than any other kind of weather disaster. The flooding in Puerto Rico after the 2017 hurricanes was fresh when we started.
+
+## The idea
+
+Lily is a small robot that floats on the surface of floodwater, filters it into a compartment inside, and powers the filter with solar panels on top. The plan was to release them in large numbers and let the current carry them through a flooded area. The design borrowed from biomimicry: like an ant colony, many simple robots work together as a network.
+
+When stranded people pick one up, they get clean water and supplies stored inside. The robot also senses that it's been picked up and sends a distress signal with its GPS location, so rescue teams know where survivors are.
+
+<LightboxImage src="/projects/lily/sketch.jpg" alt="A pen sketch of a domed robot with a solar panel, indicator LEDs, a handle, and a filtering container" caption="Early sketch: solar panel, indicator LEDs, a 3D-printed handle, and the filtering container" />
+
+## How it works
+
+The system pairs an Arduino in the robot with an Android phone that provides GPS and a data connection.
+
+- **The robot.** The Arduino detects when the robot is picked up and reports it to the phone over a serial connection.
+- **The phone app.** A Cordova app on the phone registers the robot with our server using the phone's ID and location. When the Arduino reports a pickup, the app sends the location to the server as a new survivor.
+- **The rescue console.** A web page for rescue teams shows every survivor on a Google Map, with a red pin for people who still need help and a green pin for those who have been reached. A PHP server and database sit in the middle.
+
+<figure>
+  <div className="grid grid-cols-2 gap-2">
+    <LightboxImage src="/projects/lily/electronics.jpg" alt="An Arduino Uno with a breadboard and jumper wires" className="w-full h-full object-cover !m-0 rounded-lg" />
+    <LightboxImage src="/projects/lily/phone-app-code.jpg" alt="Code for the phone app: an HTML page showing the device ID, location, and serial log, and JavaScript that reads serial data and posts survivor locations to the server" className="w-full h-full object-cover !m-0 rounded-lg" />
+  </div>
+  <figcaption>The Arduino electronics, and the phone app's code</figcaption>
+</figure>
+
+Beyond the prototype, we planned for robots that could link up into a larger raft, spread out across a disaster zone on their own, double as life buoys, and carry more aid.
+
+## Results
+
+- **FIRST LEGO League UAE (March 2018):** 1st place, Inspiration award (Core Values).
+- **FIRST LEGO League MENA (Arab Robotics Association), Sharm El Sheikh, Egypt (March 2018):** 1st place for Most Innovative Solution.
+
+<figure>
+  <div className="grid grid-cols-2 gap-2">
+    <LightboxImage src="/projects/lily/innovative-solution.jpg" alt="A presentation screen reading The Innovative Solution, First Place, with the FIRST LEGO League Hydro Dynamics logo" className="w-full h-full object-cover !m-0 rounded-lg" />
+    <LightboxImage src="/projects/lily/team.jpg" alt="Team members sitting on a colorful floor with laptops, discussing the project" className="w-full h-full object-cover !m-0 rounded-lg" />
+  </div>
+  <figcaption>The award announcement in Egypt, and the team during the competition</figcaption>
+</figure>

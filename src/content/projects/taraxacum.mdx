@@ -1,0 +1,89 @@
+---
+title: "Project Taraxacum: A Rover That Closes Like a Dandelion"
+excerpt: "A remote-controlled rover that samples soil in harsh environments, with solar-panel petals that fold shut in bad weather, driven from a web app over the internet. WRO UAE national champion and 10th at the 2015 international final in Qatar."
+---
+
+<video controls playsInline muted loop preload="metadata" poster="/projects/taraxacum/demo-poster.jpg" src="/projects/taraxacum/demo.mp4" className="block w-full rounded-xl">
+  Your browser does not support the video tag.
+</video>
+
+*Danny on a model Antarctic landscape, from our project video.*
+
+Project Taraxacum was my third World Robot Olympiad project, and the first one I led. The 2015 theme was robot explorers: robots that extend exploration into hazardous places. We built a rover that looks for natural resources in environments people can't easily reach, and nicknamed it Danny. Its design comes from the dandelion, whose genus name is *Taraxacum*.
+
+## The idea
+
+Topsoil forms from the bedrock beneath it, worn down over thousands of years. So whatever is in the bedrock, such as metallic minerals, ore, or radioactive material, also shows up in the soil on top. A rover that samples the surface can map what lies deep underground without drilling.
+
+We built this version for Antarctica, the continent geologists know the least about, where cold, strong winds, and ice make fieldwork hard. The sensors on board were meant to change with the job: a Geiger counter to look for uranium in Antarctica, say, or gas sensors to look for oil under a desert.
+
+The hard part is surviving the trip. Sensors and solar panels are fragile, and the weather in those places is not.
+
+## Closing like a dandelion
+
+A dandelion closes when it rains to protect its seeds. Danny does the same. Its eight solar panels sit on petals around a central mast, and when the weather threatens to damage them, the petals fold up into a thermally insulated shell that covers the panels and the electronics. When conditions are good for collecting sunlight, they open again. The mast also carries an anemometer and a light sensor.
+
+<figure>
+  <div className="grid grid-cols-2 gap-2">
+    <LightboxImage src="/projects/taraxacum/dandelion-open.jpg" alt="An open yellow dandelion beside Danny's open solar petals" className="w-full h-full object-cover !m-0 rounded-lg" />
+    <LightboxImage src="/projects/taraxacum/dandelion-closed.jpg" alt="A closed dandelion bud beside Danny's petals folded shut" className="w-full h-full object-cover !m-0 rounded-lg" />
+  </div>
+  <figcaption>The dandelion, open and closed, next to Danny's petals</figcaption>
+</figure>
+
+<video controls playsInline muted loop preload="metadata" poster="/projects/taraxacum/closing-poster.jpg" src="/projects/taraxacum/closing.mp4" className="block w-full max-w-[360px] mx-auto rounded-xl">
+  Your browser does not support the video tag.
+</video>
+
+*Danny opening its petals to expose the solar panels.*
+
+## The rover
+
+- **Chassis.** Aircraft-grade aluminum from the TETRIX kit: light, strong, corrosion-resistant, and still strong in the cold. The base is a hexagonal, honeycomb-like frame for stability.
+- **Drive.** Tracks and sprockets driven by TETRIX 12 V DC motors, with rubber pads on the tracks for grip on slippery or steep ground.
+- **Power.** Eight LEGO solar panels on the petals.
+- **Sampling.** An extending soil sampler that takes readings from the ground next to the rover.
+- **Third-party sensors.** NXT sensors talk to the brick over I²C. To attach sensors that weren't made for the NXT, we put an Arduino in between: it reads the sensor and passes the data to the NXT over I²C. That works for basically any sensor.
+
+<figure>
+  <div className="grid grid-cols-2 gap-2">
+    <LightboxImage src="/projects/taraxacum/chassis.jpg" alt="The aluminum TETRIX chassis with tracks, before the shell was added" className="w-full h-full object-cover !m-0 rounded-lg" />
+    <LightboxImage src="/projects/taraxacum/petals-build.jpg" alt="Fitting the blue petals onto the rover" className="w-full h-full object-cover !m-0 rounded-lg" />
+  </div>
+  <figcaption>The chassis, and building the petal mechanism</figcaption>
+</figure>
+
+<LightboxImage src="/projects/taraxacum/top-view.jpg" alt="Top view of Danny with its blue petals open around the central mast, showing the solar panels" caption="Danny from above, petals open" />
+
+## Driving it over the internet
+
+I programmed Danny and built the app used to drive it. The setup was a three-tier system:
+
+1. **The app.** The operator sends move commands from a web app with a satellite map (HTML, CSS, and JavaScript). The app writes the new coordinates to a database on our server through a PHP API.
+2. **The bridge.** An Android phone on the rover, running an app built in MIT App Inventor, checks the database every second. New coordinates go into a queue. The bridge sends the first one to the NXT, and each time the NXT reports back sensor readings, the bridge stores them in the database and sends the next coordinate.
+3. **The robot.** The NXT, programmed in RobotC, compares the new coordinates with its current position and works out how far to turn and drive.
+
+GPS modules that work with the NXT weren't precise enough for our 2 m × 2 m grid, so Danny navigated by timing instead. Turning time is proportional to the angle, so the time to turn is the angle times a calibrated constant, and the same goes for driving straight. Trigonometry (the Pythagorean theorem and the inverse tangent) gave the angle and distance to each target. On real terrain, Danny would use GPS.
+
+By the end we had written code in HTML, CSS, JavaScript, PHP, SQL, Bash, RobotC, and C.
+
+## Results
+
+- **WRO UAE national final (September 2015):** 1st place, national champions.
+- **WRO international final, Qatar (November 2015):** 10th place.
+
+<LightboxImage src="/projects/taraxacum/national-champions.jpg" alt="Holding our trophies at the WRO UAE national final" caption="National champions at WRO UAE 2015" />
+
+<figure>
+  <div className="grid grid-cols-2 gap-2">
+    <LightboxImage src="/projects/taraxacum/qatar-judging.jpg" alt="Judges in red jackets at the Project Taraxacum booth, booth UAE 14" className="w-full h-full object-cover !m-0 rounded-lg" />
+    <LightboxImage src="/projects/taraxacum/qatar-booth.jpg" alt="Two team members kneeling beside Danny in front of the project posters" className="w-full h-full object-cover !m-0 rounded-lg" />
+  </div>
+  <figcaption>Judging at the international final in Qatar</figcaption>
+</figure>
+
+Here's the video from the international final:
+
+<div className="aspect-video rounded-xl overflow-hidden">
+  <iframe src="https://www.youtube.com/embed/j1jOX8KDUXg" title="Taraxacum Project WRO 2015 Qatar" className="w-full h-full border-0" allowFullScreen />
+</div>
