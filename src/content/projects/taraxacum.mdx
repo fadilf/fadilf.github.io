@@ -1,6 +1,6 @@
 ---
 title: "Project Taraxacum: A Rover That Closes Like a Dandelion"
-excerpt: "A remote-controlled rover that samples soil in harsh environments, with solar-panel petals that fold shut in bad weather, driven from a web app over the internet. WRO UAE national champion and 10th at the 2015 international final in Qatar."
+excerpt: "A remote-controlled rover that sampled soil in harsh environments, with solar-panel petals that folded shut in bad weather, driven from a web app over the internet. WRO UAE national champion and 10th at the 2015 international final in Qatar."
 ---
 
 <video controls playsInline muted loop preload="metadata" poster="/projects/taraxacum/demo-poster.jpg" src="/projects/taraxacum/demo.mp4" className="block w-full rounded-xl">
@@ -9,7 +9,7 @@ excerpt: "A remote-controlled rover that samples soil in harsh environments, wit
 
 *Danny on a model Antarctic landscape, from our project video.*
 
-Project Taraxacum was my third World Robot Olympiad project, built with my teammate from Project Theseus, and the first one I led. The 2015 theme was robot explorers: robots that extend exploration into hazardous places. We built a rover that looks for natural resources in environments people can't easily reach, and nicknamed it Danny. Its design comes from the dandelion, whose genus name is *Taraxacum*.
+Project Taraxacum was my third World Robot Olympiad project, built with my teammate from Project Theseus, and the first one I led. The 2015 theme was robot explorers: robots that extend exploration into hazardous places. We built a rover that looked for natural resources in environments people can't easily reach, and nicknamed it Danny. Its design came from the dandelion, whose genus name is *Taraxacum*.
 
 ## The idea
 
@@ -17,11 +17,11 @@ Topsoil forms from the bedrock beneath it, worn down over thousands of years. So
 
 We built this version for Antarctica, the continent geologists know the least about, where cold, strong winds, and ice make fieldwork hard. The sensors on board were meant to change with the job: a Geiger counter to look for uranium in Antarctica, say, or gas sensors to look for oil under a desert.
 
-The hard part is surviving the trip. Sensors and solar panels are fragile, and the weather in those places is not.
+The hard part was surviving the trip. Sensors and solar panels are fragile, and the weather in those places is not.
 
 ## Closing like a dandelion
 
-A dandelion closes when it rains to protect its seeds. Danny does the same. Its eight solar panels sit on petals around a central mast, and when the weather threatens to damage them, the petals fold up into a thermally insulated shell that covers the panels and the electronics. When conditions are good for collecting sunlight, they open again. The mast also carries an anemometer and a light sensor.
+A dandelion closes when it rains to protect its seeds. Danny did the same. Its eight solar panels sat on petals around a central mast, and when the weather threatened to damage them, the petals folded up into a thermally insulated shell that covered the panels and the electronics. When conditions were good for collecting sunlight, they opened again. The mast also carried an anemometer and a light sensor.
 
 <figure>
   <div className="grid grid-cols-2 gap-2">
@@ -39,11 +39,11 @@ A dandelion closes when it rains to protect its seeds. Danny does the same. Its 
 
 ## The rover
 
-- **Chassis.** Aircraft-grade aluminum from the TETRIX kit: light, strong, corrosion-resistant, and still strong in the cold. The base is a hexagonal, honeycomb-like frame for stability.
+- **Chassis.** Aircraft-grade aluminum from the TETRIX kit: light, strong, corrosion-resistant, and still strong in the cold. The base was a hexagonal, honeycomb-like frame for stability.
 - **Drive.** Tracks and sprockets driven by TETRIX 12 V DC motors, with rubber pads on the tracks for grip on slippery or steep ground.
 - **Power.** Eight LEGO solar panels on the petals.
-- **Sampling.** An extending soil sampler that takes readings from the ground next to the rover.
-- **Third-party sensors.** NXT sensors talk to the brick over I²C. To attach sensors that weren't made for the NXT, we put an Arduino in between: it reads the sensor and passes the data to the NXT over I²C. That works for basically any sensor.
+- **Sampling.** An extending soil sampler that took readings from the ground next to the rover.
+- **Third-party sensors.** NXT sensors talk to the brick over I²C. To attach sensors that weren't made for the NXT, we put an Arduino in between: it read the sensor and passed the data to the NXT over I²C. That worked for basically any sensor.
 
 <figure>
   <div className="grid grid-cols-2 gap-2">
@@ -59,11 +59,11 @@ A dandelion closes when it rains to protect its seeds. Danny does the same. Its 
 
 I programmed Danny and built the app used to drive it. The setup was a three-tier system:
 
-1. **The app.** The operator sends move commands from a web app with a satellite map (HTML, CSS, and JavaScript). The app writes the new coordinates to a database on our server through a PHP API.
-2. **The bridge.** An Android phone on the rover, running an app built in MIT App Inventor, checks the database every second. New coordinates go into a queue. The bridge sends the first one to the NXT, and each time the NXT reports back sensor readings, the bridge stores them in the database and sends the next coordinate.
-3. **The robot.** The NXT, programmed in RobotC, compares the new coordinates with its current position and works out how far to turn and drive.
+1. **The app.** The operator sent move commands from a web app with a satellite map (HTML, CSS, and JavaScript). The app wrote the new coordinates to a database on our server through a PHP API.
+2. **The bridge.** An Android phone on the rover, running an app built in MIT App Inventor, checked the database every second. New coordinates went into a queue. The bridge sent the first one to the NXT, and each time the NXT reported back sensor readings, the bridge stored them in the database and sent the next coordinate.
+3. **The robot.** The NXT, programmed in RobotC, compared the new coordinates with its current position and worked out how far to turn and drive.
 
-GPS modules that work with the NXT weren't precise enough for our 2 m × 2 m grid, so Danny navigated by timing instead. Turning time is proportional to the angle, so the time to turn is the angle times a calibrated constant, and the same goes for driving straight. Trigonometry (the Pythagorean theorem and the inverse tangent) gave the angle and distance to each target. On real terrain, Danny would use GPS.
+GPS modules that work with the NXT weren't precise enough for our 2 m × 2 m grid, so Danny navigated by timing instead. Turning time is proportional to the angle, so the time to turn was the angle times a calibrated constant, and the same went for driving straight. Trigonometry (the Pythagorean theorem and the inverse tangent) gave the angle and distance to each target. On real terrain, Danny would have used GPS.
 
 By the end we had written code in HTML, CSS, JavaScript, PHP, SQL, Bash, RobotC, and C.
 

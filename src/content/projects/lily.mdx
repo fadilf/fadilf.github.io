@@ -1,6 +1,6 @@
 ---
 title: "Project Lily: Clean Water After a Flood"
-excerpt: "A solar-powered robot that floats on floodwater, filters it into drinking water, and calls rescuers to whoever picks it up. Built for FIRST LEGO League, where it won first place for Most Innovative Solution at FLL MENA 2018 in Egypt."
+excerpt: "A solar-powered robot that floated on floodwater, filtered it into drinking water, and called rescuers to whoever picked it up. Built for FIRST LEGO League, where it won first place for Most Innovative Solution at FLL MENA 2018 in Egypt."
 ---
 
 <LightboxImage src="/projects/lily/prototype.jpg" alt="The white faceted shell of the Lily prototype, open, with an Arduino and breadboard inside" caption="The Lily prototype, with its electronics inside the shell" />
@@ -11,23 +11,23 @@ Project Lily was my team's project for the 2017–18 season of FIRST LEGO League
 
 After a flood, the most urgent shortage is, ironically, water. Floodwater overflows into reservoirs and contaminates them, and they can't be used again until it drains. In the meantime, people stranded by the flood have nothing safe to drink.
 
-This is getting worse. Rising sea levels make coastal areas more prone to flooding, and many of the most exposed coastal countries are developing nations with the fewest resources to respond. A UN report on weather-related disasters found that floods affected 2.3 billion people between 1995 and 2015, more than any other kind of weather disaster. The flooding in Puerto Rico after the 2017 hurricanes was fresh when we started.
+It was getting worse. Rising sea levels make coastal areas more prone to flooding, and many of the most exposed coastal countries are developing nations with the fewest resources to respond. A UN report on weather-related disasters found that floods affected 2.3 billion people between 1995 and 2015, more than any other kind of weather disaster. The flooding in Puerto Rico after the 2017 hurricanes was fresh when we started.
 
 ## The idea
 
-Lily is a small robot that floats on the surface of floodwater, filters it into a compartment inside, and powers the filter with solar panels on top. The plan was to release them in large numbers and let the current carry them through a flooded area. The design borrowed from biomimicry: like an ant colony, many simple robots work together as a network.
+Lily was a small robot that floated on the surface of floodwater, filtered it into a compartment inside, and powered the filter with solar panels on top. The plan was to release them in large numbers and let the current carry them through a flooded area. The design borrowed from biomimicry: like an ant colony, many simple robots would work together as a network.
 
-When stranded people pick one up, they get clean water and supplies stored inside. The robot also senses that it's been picked up and sends a distress signal with its GPS location, so rescue teams know where survivors are.
+When stranded people picked one up, they got clean water and supplies stored inside. The robot also sensed that it had been picked up and sent a distress signal with its GPS location, so rescue teams knew where survivors were.
 
 <LightboxImage src="/projects/lily/sketch.jpg" alt="A pen sketch of a domed robot with a solar panel, indicator LEDs, a handle, and a filtering container" caption="Early sketch: solar panel, indicator LEDs, a 3D-printed handle, and the filtering container" />
 
-## How it works
+## How it worked
 
-The system pairs an Arduino in the robot with an Android phone that provides GPS and a data connection.
+The system paired an Arduino in the robot with an Android phone that provided GPS and a data connection.
 
-- **The robot.** The Arduino detects when the robot is picked up and reports it to the phone over a serial connection.
-- **The phone app.** A Cordova app on the phone registers the robot with our server using the phone's ID and location. When the Arduino reports a pickup, the app sends the location to the server as a new survivor.
-- **The rescue console.** A web page for rescue teams shows every survivor on a Google Map, with a red pin for people who still need help and a green pin for those who have been reached. A PHP server and database sit in the middle.
+- **The robot.** The Arduino detected when the robot was picked up and reported it to the phone over a serial connection.
+- **The phone app.** A Cordova app on the phone registered the robot with our server using the phone's ID and location. When the Arduino reported a pickup, the app sent the location to the server as a new survivor.
+- **The rescue console.** A web page for rescue teams showed every survivor on a Google Map, with a red pin for people who still needed help and a green pin for those who had been reached. A PHP server and database sat in the middle.
 
 <figure>
   <div className="grid grid-cols-2 gap-2">
